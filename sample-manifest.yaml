@@ -23,7 +23,7 @@ roots:
     repo_url: "https://github.com/axios/axios"
     package_purl: "pkg:npm/axios"
     pinned_ref: "v1.7.9"
-    pinned_commit: "eb5756aa6b2a68527e323726fbf472e6f6bfcbb1"
+    pinned_commit: "b2cb45d5a533a5465c99559b16987e4d5fc08cbc"
     license: "MIT"
     manifests: ["package.json", "package-lock.json"]
     expected_sbom_coverage: "full_lockfile"
@@ -37,7 +37,7 @@ roots:
     repo_url: "https://github.com/psf/requests"
     package_purl: "pkg:pypi/requests"
     pinned_ref: "v2.32.3"
-    pinned_commit: "61e2240f283f15780ac2d0e2cfefb0fd6fdab627"
+    pinned_commit: "0e322af87745eff34caffe4df68456ebc20d9068"
     license: "Apache-2.0"
     manifests: ["pyproject.toml", "setup.py"]
     expected_sbom_coverage: "direct_manifest_only"
@@ -51,7 +51,7 @@ roots:
     repo_url: "https://github.com/pallets/click"
     package_purl: "pkg:pypi/click"
     pinned_ref: "8.1.8"
-    pinned_commit: "d4ecb8a89a52ad3faacf3f1c65065d08c1d11c14"
+    pinned_commit: "934813e4d421071a1b3db3973c02fe2721359a6e"
     license: "BSD-3-Clause"
     manifests: ["pyproject.toml", "requirements/tests.txt"]
     expected_sbom_coverage: "manifest_and_dev_reqs"
