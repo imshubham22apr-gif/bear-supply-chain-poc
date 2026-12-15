@@ -1,0 +1,9 @@
+# Ephemeral local GUAC service for BEAR POC (in-memory backend).
+# All input SBOMs, normalized data, and query outputs are persisted outside GUAC in out/.
+services:
+  guac:
+    image: ghcr.io/guacsec/guac:v0.10.0
+    container_name: bear-guac
+    command: ["guacone", "collect", "--help"]
+    ports:
+      - "8080:8080"

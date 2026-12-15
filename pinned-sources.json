@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "pinned_at": "2026-12-15T00:00:00Z",
+  "orchestrator": {
+    "language": "python",
+    "version": "3.11.9"
+  },
+  "tools": {
+    "syft": {
+      "image": "anchore/syft:v1.18.1",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "output_format": "cyclonedx-json",
+      "note": "Pinned tag; digest populated on live Docker pull"
+    },
+    "guac": {
+      "compose_version": "v0.10.0",
+      "cli_image": "ghcr.io/guacsec/guac:v0.10.0",
+      "backend": "in-memory (ephemeral; all inputs/outputs persisted in out/)",
+      "note": "Use guacone collect after checking --help on pinned image"
+    },
+    "scorecard": {
+      "api_base": "https://api.securityscorecards.dev",
+      "version": "v5.0.0",
+      "mode": "precomputed_public_api_default"
+    },
+    "osv": {
+      "api_base": "https://api.osv.dev/v1",
+      "scanner_version": "v1.9.1"
+    },
+    "deps_dev": {
+      "api_base": "https://api.deps.dev/v3"
+    }
+  }
+}

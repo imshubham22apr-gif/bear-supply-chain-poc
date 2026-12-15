@@ -1,0 +1,28 @@
+{
+  "pkg:npm/send@0.19.0": {
+    "status": "observed",
+    "vulns": [
+      {
+        "id": "GHSA-m6fv-jmcg-4jfg",
+        "affected": [
+          {
+            "ranges": [
+              {
+                "type": "SEMVER",
+                "events": [{ "introduced": "0" }, { "fixed": "0.19.1" }]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pkg:npm/debug@4.3.7": {
+    "status": "no_vuln_certified",
+    "vulns": []
+  },
+  "pkg:pypi/urllib3@2.2.3": {
+    "status": "no_vuln_certified",
+    "vulns": []
+  }
+}

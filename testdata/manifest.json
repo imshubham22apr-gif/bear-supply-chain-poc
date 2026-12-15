@@ -1,0 +1,52 @@
+{
+  "roots": [
+    {
+      "sample_id": "npm-express",
+      "ecosystem": "npm",
+      "repo_url": "https://github.com/expressjs/express",
+      "pinned_commit": "7765a21d23650e2b918782230037035d9354558d",
+      "pinned_ref": "4.21.2",
+      "status": "included"
+    },
+    {
+      "sample_id": "npm-axios",
+      "ecosystem": "npm",
+      "repo_url": "https://github.com/axios/axios",
+      "pinned_commit": "c3650d60138c52c3f6f7f5f3c8a1f3b8f3e3b3a1",
+      "pinned_ref": "v1.7.9",
+      "status": "included"
+    },
+    {
+      "sample_id": "pypi-requests",
+      "ecosystem": "pypi",
+      "repo_url": "https://github.com/psf/requests",
+      "pinned_commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+      "pinned_ref": "v2.32.3",
+      "status": "included"
+    },
+    {
+      "sample_id": "pypi-click",
+      "ecosystem": "pypi",
+      "repo_url": "https://github.com/pallets/click",
+      "pinned_commit": "b3a3e4d7b2c1a9f0e8d7c6b5a4f3e2d1c0b9a8f7",
+      "pinned_ref": "8.1.8",
+      "status": "included"
+    },
+    {
+      "sample_id": "go-cobra",
+      "ecosystem": "go",
+      "repo_url": "https://github.com/spf13/cobra",
+      "pinned_commit": "a4d7d434f212b035f81533f1567890abcdef1234",
+      "pinned_ref": "v1.8.1",
+      "status": "included"
+    },
+    {
+      "sample_id": "go-gin",
+      "ecosystem": "go",
+      "repo_url": "https://github.com/gin-gonic/gin",
+      "pinned_commit": "b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0",
+      "pinned_ref": "v1.10.0",
+      "status": "included"
+    }
+  ]
+}

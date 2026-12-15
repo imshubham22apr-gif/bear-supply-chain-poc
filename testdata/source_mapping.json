@@ -1,0 +1,22 @@
+{
+  "pkg:npm/send@0.19.0": {
+    "source_repo_url": "https://github.com/pillarjs/send",
+    "mapping_method": "fixture_lookup",
+    "status": "observed"
+  },
+  "pkg:npm/debug@4.3.7": {
+    "source_repo_url": "https://github.com/debug-js/debug",
+    "mapping_method": "fixture_lookup",
+    "status": "observed"
+  },
+  "pkg:pypi/urllib3@2.2.3": {
+    "source_repo_url": "https://github.com/urllib3/urllib3",
+    "mapping_method": "fixture_lookup",
+    "status": "observed"
+  },
+  "pkg:golang/golang.org/x/sys@v0.25.0": {
+    "source_repo_url": null,
+    "mapping_method": "fixture_lookup",
+    "status": "source_unmapped"
+  }
+}

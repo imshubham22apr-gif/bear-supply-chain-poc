@@ -1,0 +1,15 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "metadata": {
+    "timestamp": "2026-12-15T00:00:00Z",
+    "tools": { "components": [{ "name": "syft", "version": "1.18.1" }] },
+    "component": { "bom-ref": "root-axios", "name": "axios", "version": "1.7.9", "purl": "pkg:npm/axios@1.7.9" }
+  },
+  "components": [
+    { "bom-ref": "debug-4.3.7", "name": "debug", "version": "4.3.7", "purl": "pkg:npm/debug@4.3.7" }
+  ],
+  "dependencies": [
+    { "ref": "root-axios", "dependsOn": ["debug-4.3.7"] }
+  ]
+}

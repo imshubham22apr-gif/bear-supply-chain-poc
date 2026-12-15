@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BEAR Normalized Dependency Risk Record v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_id",
+    "ecosystem",
+    "root_repo_url",
+    "root_commit",
+    "sbom_format",
+    "sbom_sha256",
+    "syft_version",
+    "generated_at",
+    "dependency_purl",
+    "name",
+    "version",
+    "occurrence_count",
+    "collection_status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "sample_id": { "type": "string" },
+    "ecosystem": { "type": "string", "enum": ["npm", "pypi", "go"] },
+    "root_repo_url": { "type": "string" },
+    "root_commit": { "type": "string" },
+    "root_package_purl": { "type": ["string", "null"] },
+    "sbom_format": { "type": "string" },
+    "sbom_sha256": { "type": "string" },
+    "syft_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "dependency_purl": { "type": ["string", "null"] },
+    "name": { "type": "string" },
+    "version": { "type": ["string", "null"] },
+    "depth": { "type": ["integer", "null"] },
+    "relationship_source": { "type": "string" },
+    "occurrence_count": { "type": "integer", "minimum": 1 },
+    "root_to_dependency_path": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_repo_url": { "type": ["string", "null"] },
+    "source_commit_or_tag": { "type": ["string", "null"] },
+    "mapping_method": { "type": ["string", "null"] },
+    "mapping_status": { "type": "string" },
+    "scorecard_aggregate": { "type": ["number", "null"] },
+    "scorecard_checks": { "type": "object" },
+    "scorecard_scan_date": { "type": ["string", "null"] },
+    "scorecard_version": { "type": ["string", "null"] },
+    "scorecard_source": { "type": ["string", "null"] },
+    "osv_advisories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "type": "string" },
+          "affected_match": { "type": "boolean" },
+          "fixed_version": { "type": ["string", "null"] },
+          "query_time": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "osv_status": { "type": "string" },
+    "collection_status": {
+      "type": "object",
+      "properties": {
+        "sbom": { "type": "string" },
+        "source_mapping": { "type": "string" },
+        "scorecard": { "type": "string" },
+        "osv": { "type": "string" }
+      }
+    }
+  }
+}

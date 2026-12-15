@@ -1,0 +1,8 @@
+sample_id,ecosystem,dependency_purl,version,depth,occurrence_count,source_repo_url,mapping_status,scorecard_aggregate,scorecard_status,osv_match_count,osv_status
+npm-express,npm,pkg:npm/send@0.19.0,0.19.0,1,1,https://github.com/pillarjs/send,observed,3.8,observed,1,observed
+npm-express,npm,pkg:npm/debug@4.3.7,4.3.7,2,1,https://github.com/debug-js/debug,observed,5.5,observed,0,no_vuln_certified
+npm-axios,npm,pkg:npm/debug@4.3.7,4.3.7,1,1,https://github.com/debug-js/debug,observed,5.5,observed,0,no_vuln_certified
+pypi-requests,pypi,pkg:pypi/urllib3@2.2.3,2.2.3,1,1,https://github.com/urllib3/urllib3,observed,8.7,observed,0,no_vuln_certified
+pypi-click,pypi,pkg:pypi/urllib3@2.2.3,2.2.3,1,1,https://github.com/urllib3/urllib3,observed,8.7,observed,0,no_vuln_certified
+go-cobra,go,pkg:golang/golang.org/x/sys@v0.25.0,v0.25.0,1,1,,source_unmapped,,source_unmapped,0,no_public_record
+go-gin,go,pkg:golang/golang.org/x/sys@v0.25.0,v0.25.0,1,1,,source_unmapped,,source_unmapped,0,no_public_record

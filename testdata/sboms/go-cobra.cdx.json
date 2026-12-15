@@ -1,0 +1,15 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "metadata": {
+    "timestamp": "2026-12-15T00:00:00Z",
+    "tools": { "components": [{ "name": "syft", "version": "1.18.1" }] },
+    "component": { "bom-ref": "root-cobra", "name": "cobra", "version": "v1.8.1", "purl": "pkg:golang/github.com/spf13/cobra@v1.8.1" }
+  },
+  "components": [
+    { "bom-ref": "xsys-0.25.0", "name": "golang.org/x/sys", "version": "v0.25.0", "purl": "pkg:golang/golang.org/x/sys@v0.25.0" }
+  ],
+  "dependencies": [
+    { "ref": "root-cobra", "dependsOn": ["xsys-0.25.0"] }
+  ]
+}
