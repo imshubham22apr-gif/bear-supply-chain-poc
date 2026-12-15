@@ -12,6 +12,7 @@ from .analyze import (
     compute_shared_exposure,
 )
 from .models import SbomReconciliation, ScorecardObservation
+from .visuals import generate_visuals
 
 
 def export_outputs(
@@ -142,3 +143,6 @@ def export_outputs(
 
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+
+    evidence_dir = os.path.join(os.path.dirname(reports_dir), "docs", "evidence")
+    generate_visuals(evidence_dir, root_observations, records)
