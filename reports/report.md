@@ -1,5 +1,7 @@
 # BEAR Inherited Supply Chain Risk POC — Exploratory Report (offline mode)
 
+**Run Timestamp (UTC):** `2026-12-15T13:34:33Z` | **Mode:** `offline` | **Roots:** `6`
+
 > **Scope Notice:** In this exploratory sample, results reflect pipeline feasibility on a small, non-random set of repositories. They do **not** claim statistical significance, ecosystem prevalence, or causation.
 
 ## 1. Sample Selection & Exclusions

@@ -1,16 +1,19 @@
 """Deterministic offline unit and integration tests for the BEAR POC."""
 
+import json
 import os
 import unittest
+from unittest.mock import patch
 
 from pipeline.analyze import (
     compute_check_gap_rates,
     compute_non_vuln_mean,
     compute_sensitivity_tables,
     compute_shared_exposure,
+    verify_reconciliations,
 )
 from pipeline.cli import run_pipeline
-from pipeline.models import CollectionStatus, ScorecardObservation
+from pipeline.models import CollectionStatus, SbomReconciliation, ScorecardObservation
 from pipeline.osv_client import is_version_affected
 from pipeline.sbom import normalize_purl, parse_cyclonedx_sbom
 
@@ -75,7 +78,8 @@ class TestBearPipeline(unittest.TestCase):
         self.assertEqual(sens["high_score_root_sensitivity"][0]["included_roots"], 1)
 
     def test_end_to_end_offline_pipeline(self):
-        rc = run_pipeline(BASE_DIR, "offline")
+        with patch("urllib.request.urlopen", side_effect=AssertionError("Network call in offline mode")):
+            rc = run_pipeline(BASE_DIR, "offline")
         self.assertEqual(rc, 0)
         report_path = os.path.join(BASE_DIR, "reports", "report.md")
         self.assertTrue(os.path.exists(report_path))
@@ -83,6 +87,22 @@ class TestBearPipeline(unittest.TestCase):
             content = f.read()
         self.assertIn("exploratory sample", content.lower())
         self.assertIn("not** claim statistical significance", content.lower())
+
+        # Validate every JSONL row against schema required fields
+        with open(os.path.join(BASE_DIR, "schemas", "normalized-record.v1.json"), "r", encoding="utf-8") as f:
+            schema = json.load(f)
+        required = set(schema["required"])
+        jsonl_path = os.path.join(BASE_DIR, "out", "normalized", "records.jsonl")
+        with open(jsonl_path, "r", encoding="utf-8") as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+        self.assertGreater(len(rows), 0)
+        for row in rows:
+            self.assertTrue(required.issubset(row.keys()))
+
+    def test_reconciliation_mismatch_raises(self):
+        bad = SbomReconciliation("bad-root", input_components=5, analyzed_components=2, excluded_components=1)
+        with self.assertRaises(ValueError):
+            verify_reconciliations([bad])
 
 
 if __name__ == "__main__":

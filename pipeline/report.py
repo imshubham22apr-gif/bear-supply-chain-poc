@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from .analyze import (
@@ -66,9 +67,12 @@ def export_outputs(
     shared = compute_shared_exposure(records)
 
     # 3. Markdown report
+    run_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report_path = os.path.join(reports_dir, "report.md")
     lines = [
         f"# BEAR Inherited Supply Chain Risk POC — Exploratory Report ({mode} mode)",
+        "",
+        f"**Run Timestamp (UTC):** `{run_ts}` | **Mode:** `{mode}` | **Roots:** `{len(roots_meta)}`",
         "",
         "> **Scope Notice:** In this exploratory sample, results reflect pipeline feasibility on a small, non-random set of repositories. They do **not** claim statistical significance, ecosystem prevalence, or causation.",
         "",
