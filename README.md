@@ -39,7 +39,7 @@ A root repository may have a high Scorecard aggregate (e.g., `8.4/10` in our off
 ## 4. Quick Start: Offline Deterministic Mode
 Prerequisites: Python 3.11+ (no network, no Docker, no tokens).
 ```powershell
-cd c:\Users\dhara\Documents\Aashish\bear-supply-chain-poc
+cd bear-supply-chain-poc
 .\scripts\run-offline.ps1
 ```
 - **Expected exit code:** `0`
@@ -48,7 +48,7 @@ cd c:\Users\dhara\Documents\Aashish\bear-supply-chain-poc
 ## 5. Quick Start: Live Mode
 Prerequisites: Docker Desktop running (`anchore/syft:v1.18.1`, `ghcr.io/guacsec/guac:v0.10.0`) and outbound HTTPS to `api.securityscorecards.dev`, `api.osv.dev`, and `api.deps.dev`.
 ```powershell
-cd c:\Users\dhara\Documents\Aashish\bear-supply-chain-poc
+cd bear-supply-chain-poc
 .\scripts\run-live.ps1
 ```
 Default Scorecard queries are token-free. Never commit tokens or `.env` files.

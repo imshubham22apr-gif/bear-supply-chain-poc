@@ -8,9 +8,9 @@
   "tools": {
     "syft": {
       "image": "anchore/syft:v1.18.1",
-      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "digest": null,
       "output_format": "cyclonedx-json",
-      "note": "Pinned tag; digest populated on live Docker pull"
+      "note": "Pinned tag; digest recorded at live Docker pull"
     },
     "guac": {
       "compose_version": "v0.10.0",
